@@ -1,0 +1,21 @@
+# Compiled Java classes
+*.class
+
+# Eclipse build output
+/bin/
+
+# Eclipse workspace metadata
+.metadata/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Java/JVM crash and heap dumps
+hs_err_pid*
+*.hprof
+
+# IDE and editor temporary files
+*.swp
+*.tmp
+*~

@@ -1,2 +1,112 @@
-# Algoritmo-genetico
+# 🧬 Algoritmo Genético
+
+Uma aplicação gráfica em Java que usa um algoritmo genético para aproximar uma rota de menor distância entre um conjunto de pontos no plano. Explore como a evolução artificial pode encontrar bons caminhos ao longo de várias gerações!
+
+O programa cria uma população de percursos possíveis, calcula a distância total de cada rota e aplica seleção, reprodução e mutação ao longo de várias gerações. Ao final de cada rodada, a interface mostra o melhor caminho encontrado e a evolução da adaptabilidade da população.
+
+## ✨ Funcionalidades
+
+- 🗺️ Otimização do problema do caixeiro viajante em uma interface gráfica
+- 📍 Representação visual dos pontos e da melhor rota encontrada
+- 🧪 População com 300 indivíduos por geração
+- 🔄 Até 4.000 gerações por execução
+- 📊 Gráfico da adaptabilidade da população
+- 📝 Dados de entrada editáveis em arquivo CSV
+- ⏸️ Execução pausável pela tecla **Pause**
+
+## 🔍 Como funciona
+
+Cada cromossomo representa uma permutação das coordenadas fornecidas em `Input.txt`. A adaptabilidade é calculada pela soma das distâncias Euclidianas entre pontos consecutivos, incluindo o retorno do último ponto ao primeiro.
+
+O ciclo principal realiza:
+
+1. 📏 Avaliação da distância de cada percurso.
+2. 🏆 Ordenação dos indivíduos pela adaptabilidade.
+3. ✅ Seleção dos melhores indivíduos.
+4. 🧬 Reprodução de novos percursos.
+5. 🔀 Mutação por troca de duas posições do cromossomo.
+6. 🖥️ Atualização dos gráficos exibidos na janela.
+
+## 📋 Pré-requisitos
+
+- ☕ Java JDK 17 ou superior
+- 🌱 Eclipse IDE para Java (opcional, mas recomendado) ou outro ambiente compatível
+
+## 🚀 Executando o projeto
+
+### 🌿 Eclipse
+
+1. Importe a pasta do repositório como projeto Java existente.
+2. Confirme que o JRE configurado é o Java 17.
+3. Execute `src/Main/MainAlgGen.java` como **Java Application**.
+
+### 💻 Linha de comando
+
+Na raiz do projeto, execute:
+
+```powershell
+javac -encoding UTF-8 -d bin src\Main\*.java src\Graphics\*.java
+java -cp bin Main.MainAlgGen
+```
+
+💡 Mantenha o terminal na raiz do repositório: a aplicação procura `input.txt` no diretório de trabalho atual. No Windows, `Input.txt` e `input.txt` são resolvidos pelo mesmo nome.
+
+## 📁 Dados de entrada
+
+As coordenadas ficam em `Input.txt`. Cada linha deve conter um ponto no formato:
+
+```text
+x,y
+```
+
+Exemplo:
+
+```text
+10.0,20.0
+30.0,40.0
+50.0,10.0
+```
+
+⚠️ A leitura termina ao encontrar uma linha iniciada pelo caractere `_`. Linhas vazias, duplicadas ou com coordenadas inválidas podem alterar ou interromper a execução.
+
+## ⚙️ Configuração
+
+Os parâmetros principais estão em `src/Main/AlgGen.java`:
+
+| Parâmetro | Valor atual |
+|---|---:|
+| Tamanho da população | 300 |
+| Número máximo de gerações | 4.000 |
+| Taxa de seleção | 50% |
+| Probabilidade de mutação | 90% |
+| Intervalo de atualização | 40 ms |
+
+## 🗂️ Estrutura do projeto
+
+```text
+src/
+├── Main/
+│   ├── AlgGen.java       # Ciclo evolutivo e interface da aplicação
+│   ├── MainAlgGen.java   # Janela principal e ponto de entrada
+│   └── Utg.java          # Utilitários para arquivos, matrizes, números e listas
+└── Graphics/
+    └── DrawFunctions.java # Desenho de pontos, linhas e gráficos
+```
+
+Os arquivos compilados já disponibilizados pelo repositório ficam em `bin/`.
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas! Para propor uma mudança:
+
+1. Faça um fork do repositório.
+2. Crie uma branch a partir da alteração desejada.
+3. Compile e execute o projeto antes de enviar.
+4. Abra um pull request descrevendo o problema e a solução.
+
+Consulte `docs/PLAN.md` para conhecer o estado atual do projeto e o roteiro de melhorias planejadas.
+
+## 📄 Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
  
