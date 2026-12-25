@@ -18,7 +18,7 @@ public class MainAlgGen extends JFrame
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(WinDim[0], WinDim[1]);
         setLocationRelativeTo(null);    
-        add(new AlgGen(WinDim));
+        add(new AlgGen());
     }
     
 	public static void main(String[] args) 

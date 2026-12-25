@@ -7,8 +7,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.util.Arrays;
 
 import javax.swing.JPanel;
@@ -30,18 +28,16 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[][] points;
 	private double[] CumAvrfitness = null;
 	private double Minfitness, Avrfitness, Maxfitness;
-	private int NumTimesMutationGeneratedBestIndividual = 0;
 	private boolean ShowGraphs = true, ProgramIsRunning = true;
 	DrawFunctions DF;
 	
-	public AlgGen(int[] WinDim) 
+	public AlgGen() 
 	{		
 		Initialize();
 		int delay = 40;		// time to go to actionperformed
 		timer = new Timer(delay, this);
 		timer.start();	// Game will start checking for keyboard events and go to the method paintComponent every "timer" miliseconds
 		addKeyListener(new TAdapter());
-		addMouseListener(new MouseEventDemo());
 		setFocusable(true);
 	}
 	
@@ -63,7 +59,7 @@ public class AlgGen extends JPanel implements ActionListener
 		Maxfitness = -99999;
 	}
 	
-	public void RunAlgorithm(double[][] points, DrawFunctions DF)
+	public void RunAlgorithm(double[][] points)
 	{
 		if (run <= NumRuns - 1)
         {
@@ -199,50 +195,6 @@ public class AlgGen extends JPanel implements ActionListener
 		return NewGenes;
 	}
 	
-	public int[] mutation(int[] Chromosome, int NumGenes)
-	{
-		int[] MutatedChromosome = Arrays.copyOf(Chromosome, Chromosome.length);
-		if (Math.random() < mutationchance)
-		{
-			if (Math.random() < 0.5)
-			{
-				for (int i = 0; i <= MutatedChromosome.length - 1; i += 2)
-				{
-					MutatedChromosome[i] = -1;
-				}
-				for (int i = 0; i <= MutatedChromosome.length - 1; i += 2)
-				{
-					MutatedChromosome[i] = Utg.RandomNewGene(MutatedChromosome, NumGenes - 1);
-				}
-			}
-			else
-			{
-				for (int i = 1; i <= MutatedChromosome.length - 1; i += 2)
-				{
-					MutatedChromosome[i] = -1;
-				}
-				for (int i = 1; i <= MutatedChromosome.length - 1; i += 2)
-				{
-					MutatedChromosome[i] = Utg.RandomNewGene(MutatedChromosome, NumGenes - 1);
-				}
-			}
-		}
-		return MutatedChromosome;
-	}
-
-	public int[] mutation2(int[] Chromosome, int NumGenes)
-	{
-		int[] MutatedChromosome = Arrays.copyOf(Chromosome, Chromosome.length);
-		if (Math.random() < mutationchance)
-		{
-			int flippedgene = (int)(Math.random()*(NumGenes - 1));
-			int originalgene = MutatedChromosome[flippedgene];
-			MutatedChromosome[flippedgene] = MutatedChromosome[flippedgene + 1];
-			MutatedChromosome[flippedgene + 1] = originalgene;
-		}
-		return MutatedChromosome;
-	}
-
 	public int[] mutation3(int[] Chromosome, int NumGenes)
 	{
 		int[] MutatedChromosome = Arrays.copyOf(Chromosome, Chromosome.length);
@@ -255,15 +207,6 @@ public class AlgGen extends JPanel implements ActionListener
 			MutatedChromosome[flippedgene2] = originalgene;
 		}
 		return MutatedChromosome;
-	}
-	
-	public void PrintMutationEfficiency(int[] MutatedChromosome)
-	{
-		if (CalcFitness(MutatedChromosome, points) < Minfitness)
-		{
-			NumTimesMutationGeneratedBestIndividual += 1;
-			System.out.println("A mutação gerou o melhor indivíduo " + NumTimesMutationGeneratedBestIndividual + " vezes!" + " (em " + run + " rodadas)");
-		}
 	}
 	
 	public void DrawRunResults()
@@ -300,7 +243,7 @@ public class AlgGen extends JPanel implements ActionListener
         DF = new DrawFunctions(g);
         if (ProgramIsRunning)
         {
-            RunAlgorithm(points, DF);
+            RunAlgorithm(points);
         }
         if (ShowGraphs)
         {
@@ -314,7 +257,6 @@ public class AlgGen extends JPanel implements ActionListener
 	public void actionPerformed(ActionEvent e) 
 	{
 		repaint();
-		// TODO Auto-generated method stub
 	}
 
 	class TAdapter extends KeyAdapter 
@@ -334,44 +276,5 @@ public class AlgGen extends JPanel implements ActionListener
                 }
             }
 	    }
-	
-	    @Override
-	    public void keyReleased(KeyEvent e) 
-	    {
-	    	
-	    }
-	}
-	
-	public class MouseEventDemo implements MouseListener 
-	{
-		@Override
-		public void mouseClicked(MouseEvent evt)
-		{
-			
-		}
-
-		@Override
-		public void mouseEntered(MouseEvent arg0)
-		{
-			
-		}
-
-		@Override
-		public void mouseExited(MouseEvent arg0)
-		{
-			
-		}
-
-		@Override
-		public void mousePressed(MouseEvent evt)
-		{
-			
-		}
-
-		@Override
-		public void mouseReleased(MouseEvent e) 
-		{
-			
-		}		
 	}
 }
