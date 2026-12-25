@@ -23,12 +23,12 @@ Preserve a separacao entre a logica evolutiva e a apresentacao grafica sempre qu
 ## 3. Tecnologias e compatibilidade
 
 - Linguagem: Java.
-- Versao configurada no projeto Eclipse: Java 17.
+- Versao configurada no projeto Eclipse: Java 25.
 - Interface: Java Swing e AWT.
 - Build atual: compilacao direta do JDK; nao existe Maven ou Gradle no estado atual.
 - Nao introduza frameworks ou dependencias externas sem necessidade clara e aprovacao de uma tarefa especifica.
 
-Mantenha a compatibilidade Java 17 e prefira recursos que sejam suportados por essa versao.
+Mantenha a compatibilidade Java 25 e prefira recursos que sejam suportados por essa versao.
 
 ## 4. Fluxo de trabalho obrigatorio
 
@@ -104,7 +104,7 @@ Qualquer teste novo deve ser pequeno, deterministico e coerente com o JDK utiliz
 Comandos atuais, a partir da raiz do repositorio:
 
 ```powershell
-javac -encoding UTF-8 -d bin src\Main\*.java src\Graphics\*.java
+javac -encoding windows-1252 --release 25 -d bin src\Main\*.java src\Graphics\*.java
 java -cp bin Main.MainAlgGen
 ```
 
@@ -123,7 +123,7 @@ Uma tarefa esta concluida somente quando:
 
 - o objetivo solicitado foi implementado integralmente;
 - arquivos fora do escopo nao foram alterados;
-- o codigo compila no ambiente Java 17;
+- o codigo compila no ambiente Java 25;
 - a verificacao relevante foi executada;
 - edge cases ligados diretamente a mudanca foram considerados;
 - erros nao sao ocultados ou transformados em resultados ficticios;

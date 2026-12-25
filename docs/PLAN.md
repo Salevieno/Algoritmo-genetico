@@ -16,7 +16,7 @@ O projeto é uma aplicação Java Swing para resolver uma instância do problema
 - A interface mostra a rodada atual, a melhor adaptabilidade registrada, a média da população, um gráfico de barras, os pontos e a melhor rota.
 - A tecla `Pause` pausa ou retoma o timer.
 
-Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O projeto é configurado como aplicação Java 17 no Eclipse e gera as classes em `bin/`.
+Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O projeto é configurado como aplicação Java 25 no Eclipse e gera as classes em `bin/`.
 
 ## Limitações conhecidas
 

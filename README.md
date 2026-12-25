@@ -29,7 +29,7 @@ O ciclo principal realiza:
 
 ## 📋 Pré-requisitos
 
-- ☕ Java JDK 17 ou superior
+- ☕ Java JDK 25
 - 🌱 Eclipse IDE para Java (opcional, mas recomendado) ou outro ambiente compatível
 
 ## 🚀 Executando o projeto
@@ -37,7 +37,7 @@ O ciclo principal realiza:
 ### 🌿 Eclipse
 
 1. Importe a pasta do repositório como projeto Java existente.
-2. Confirme que o JRE configurado é o Java 17.
+2. Confirme que o JRE configurado é o Java 25.
 3. Execute `src/Main/MainAlgGen.java` como **Java Application**.
 
 ### 💻 Linha de comando
@@ -45,7 +45,7 @@ O ciclo principal realiza:
 Na raiz do projeto, execute:
 
 ```powershell
-javac -encoding UTF-8 -d bin src\Main\*.java src\Graphics\*.java
+javac -encoding windows-1252 --release 25 -d bin src\Main\*.java src\Graphics\*.java
 java -cp bin Main.MainAlgGen
 ```
 
