@@ -71,15 +71,30 @@ Exemplo:
 
 ## ⚙️ Configuração
 
-Os parâmetros principais estão em `src/Main/AlgGen.java`:
+Os parâmetros principais estão em `application.properties`. As variáveis de ambiente sobrescrevem os valores do arquivo:
 
-| Parâmetro | Valor atual |
-|---|---:|
-| Tamanho da população | 300 |
-| Número máximo de gerações | 4.000 |
-| Taxa de seleção | 50% |
-| Probabilidade de mutação | 90% |
-| Intervalo de atualização | 40 ms |
+| Propriedade | Variavel de ambiente | Valor padrao |
+|---|---|---:|
+| `algorithm.populationSize` | `ALG_GEN_POPULATION_SIZE` | 300 |
+| `algorithm.maxGenerations` | `ALG_GEN_MAX_GENERATIONS` | 4000 |
+| `algorithm.selectionRate` | `ALG_GEN_SELECTION_RATE` | 0.5 |
+| `algorithm.mutationChance` | `ALG_GEN_MUTATION_CHANCE` | 0.9 |
+| `algorithm.updateIntervalMillis` | `ALG_GEN_UPDATE_INTERVAL_MILLIS` | 40 |
+| `input.file` | `ALG_GEN_INPUT_FILE` | Input.txt |
+| `ui.windowWidth` | `ALG_GEN_WINDOW_WIDTH` | 715 |
+| `ui.windowHeight` | `ALG_GEN_WINDOW_HEIGHT` | 739 |
+| `ui.windowTitle` | `ALG_GEN_WINDOW_TITLE` | Star |
+| `ui.showGraphs` | `ALG_GEN_SHOW_GRAPHS` | true |
+
+Exemplo no PowerShell:
+
+```powershell
+$env:ALG_GEN_POPULATION_SIZE="500"
+$env:ALG_GEN_MAX_GENERATIONS="6000"
+$env:ALG_GEN_MUTATION_CHANCE="0.75"
+$env:ALG_GEN_INPUT_FILE="Input.txt"
+java -cp bin Main.MainAlgGen
+```
 
 ## 🗂️ Estrutura do projeto
 

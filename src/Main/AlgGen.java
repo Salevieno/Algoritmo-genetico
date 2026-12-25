@@ -17,10 +17,10 @@ public class AlgGen extends JPanel implements ActionListener
 {
 	private static final long serialVersionUID = 1L;
 	private Timer timer;		// Main timer of the genetic algorithm
-	private int Pop = 300;
-	private int run = 0, NumRuns = 4000;
-	private double SelectionRate = 0.5;
-	private double mutationchance = 0.9;
+	private int populationSize = AppConfig.populationSize();
+	private int run = 0, maxGenerations = AppConfig.maxGenerations();
+	private double selectionRate = AppConfig.selectionRate();
+	private double mutationChance = AppConfig.mutationChance();
 	private int[][] Chromosome;
 	private double[] fitness;
 	private int[][] selectedOnes;
@@ -28,14 +28,14 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[][] points;
 	private double[] CumAvrfitness = null;
 	private double Minfitness, Avrfitness, Maxfitness;
-	private boolean ShowGraphs = true, ProgramIsRunning = true;
+	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = true;
 	DrawFunctions DF;
 	
 	public AlgGen() 
 	{		
 		Initialize();
-		int delay = 40;		// time to go to actionperformed
-		timer = new Timer(delay, this);
+		int updateIntervalMillis = AppConfig.updateIntervalMillis();
+		timer = new Timer(updateIntervalMillis, this);
 		timer.start();	// Game will start checking for keyboard events and go to the method paintComponent every "timer" miliseconds
 		addKeyListener(new TAdapter());
 		setFocusable(true);
@@ -43,7 +43,7 @@ public class AlgGen extends JPanel implements ActionListener
 	
 	public void Initialize()
 	{
-		String[][] InputData = Utg.ReadcsvFile("input.txt");
+		String[][] InputData = Utg.ReadcsvFile(AppConfig.inputFile());
 		points = new double[InputData.length][2];
 		for (int p = 0; p <= InputData.length - 1; p += 1)
 		{
@@ -52,8 +52,8 @@ public class AlgGen extends JPanel implements ActionListener
 				points[p][c] = Double.parseDouble(InputData[p][c]);
 			}
 		}
-		Chromosome = Populate(Pop, points.length);
-		fitness = new double[Pop];
+		Chromosome = Populate(populationSize, points.length);
+		fitness = new double[populationSize];
 		rank = null;
 		Minfitness = 99999;
 		Maxfitness = -99999;
@@ -61,32 +61,32 @@ public class AlgGen extends JPanel implements ActionListener
 	
 	public void RunAlgorithm(double[][] points)
 	{
-		if (run <= NumRuns - 1)
+		if (run <= maxGenerations - 1)
         {
-			fitness = new double[Pop];
-			for (int i = 0; i <= Pop - 1; i += 1)
+			fitness = new double[populationSize];
+			for (int i = 0; i <= populationSize - 1; i += 1)
 			{
 				fitness[i] = CalcFitness(Chromosome[i], this.points);
 			}
-			rank = Rank(Pop, fitness);
-			selectedOnes = SelectedOnes(Pop, SelectionRate, rank, Chromosome);
-			rank = Rank(Pop, fitness);
+			rank = Rank(populationSize, fitness);
+			selectedOnes = SelectedOnes(populationSize, selectionRate, rank, Chromosome);
+			rank = Rank(populationSize, fitness);
 			Minfitness = Math.min(Minfitness, Utg.MinAbs(fitness));
 			Avrfitness = Utg.Avr(fitness);
 			Maxfitness = Math.max(Maxfitness, Utg.MaxAbs(fitness));
 			CumAvrfitness = Utg.AddElem(CumAvrfitness, Avrfitness);
         }
-		if (run <= NumRuns - 1)
+		if (run <= maxGenerations - 1)
         {
-			Chromosome = NewPop(Pop, selectedOnes, SelectionRate, this.points.length);
+			Chromosome = NewPop(populationSize, selectedOnes, selectionRate, this.points.length);
 			run += 1;
         }
 	}
 	
-	public int[][] Populate(int Pop, int NumGenes)
+	public int[][] Populate(int populationSize, int NumGenes)
 	{
 		int[][] Chromosomes = null;
-		for (int i = 0; i <= Pop - 1; i += 1)
+		for (int i = 0; i <= populationSize - 1; i += 1)
 		{
 			int[] NewChromosome = Utg.RandomChromosome(NumGenes, NumGenes - 1);
 			Chromosomes = Utg.AddElem(Chromosomes, NewChromosome);
@@ -105,44 +105,44 @@ public class AlgGen extends JPanel implements ActionListener
 		return fitness;
 	}
 		
-	public int[] Rank(int Pop, double[] fitness)
+	public int[] Rank(int populationSize, double[] fitness)
 	{
 		int[] rank = null;
 		double[] fit = Arrays.copyOf(fitness, fitness.length);
-		Utg.quick_sort(fit, 0, Pop - 1);
-		for (int p = 0; p <= Pop - 1; p += 1)
+		Utg.quick_sort(fit, 0, populationSize - 1);
+		for (int p = 0; p <= populationSize - 1; p += 1)
 		{
-			for (int p2 = 0; p2 <= Pop - 1; p2 += 1)
+			for (int p2 = 0; p2 <= populationSize - 1; p2 += 1)
 			{
 				if (fitness[p2] == fit[p])
 				{
 					rank = Utg.AddElem(rank, p2);
-					p2 = Pop - 1;
+					p2 = populationSize - 1;
 				}
 			}
 		}
 		return rank;
 	}
 	
-	public int[][] SelectedOnes(int Pop, double SelectionRate, int[] rank, int[][] Chromosomes)
+	public int[][] SelectedOnes(int populationSize, double selectionRate, int[] rank, int[][] Chromosomes)
 	{
 		int[][] Selected = null;
-		for (int i = 0; i <= SelectionRate*Pop - 1; i += 1)
+		for (int i = 0; i <= selectionRate*populationSize - 1; i += 1)
 		{
 			Selected = Utg.AddElem(Selected, Chromosomes[rank[i]]);
 		}
 		return Selected;
 	}
 	
-	public int[][] NewPop(int Pop, int[][] parents, double SelectionRate, int NumGenes)
+	public int[][] NewPop(int populationSize, int[][] parents, double selectionRate, int NumGenes)
 	{
 		int[][] newPop = null;
-		int NumParents = (int)(SelectionRate*Pop);
+		int NumParents = (int)(selectionRate*populationSize);
 		for (int i = 0; i <= NumParents - 1; i += 1)
 		{
 			newPop = Utg.AddElem(newPop, parents[i]);
 		}
-		for (int i = NumParents; i <= Pop - 1; i += 1)
+		for (int i = NumParents; i <= populationSize - 1; i += 1)
 		{
 			int parent1 = (int) (Math.random()*NumParents);
 			int parent2 = (int) (Math.random()*NumParents);
@@ -198,7 +198,7 @@ public class AlgGen extends JPanel implements ActionListener
 	public int[] mutation3(int[] Chromosome, int NumGenes)
 	{
 		int[] MutatedChromosome = Arrays.copyOf(Chromosome, Chromosome.length);
-		if (Math.random() < mutationchance)
+		if (Math.random() < mutationChance)
 		{
 			int flippedgene1 = (int)(Math.random()*NumGenes);
 			int flippedgene2 = (int)(Math.random()*NumGenes);
@@ -241,11 +241,11 @@ public class AlgGen extends JPanel implements ActionListener
 	{
         super.paintComponent(g);
         DF = new DrawFunctions(g);
-        if (ProgramIsRunning)
+        if (programIsRunning)
         {
             RunAlgorithm(points);
         }
-        if (ShowGraphs)
+        if (showGraphs)
         {
     		DrawRunResults();
         }

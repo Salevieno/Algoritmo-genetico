@@ -21,7 +21,7 @@ Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O pr
 ## Limitações conhecidas
 
 - Não há testes automatizados.
-- Não existe interface para alterar população, taxas, número de gerações ou arquivo de entrada.
+- Não existe interface gráfica para alterar população, taxas, número de gerações ou arquivo de entrada; esses valores podem ser definidos em `application.properties` ou pelas variáveis de ambiente `ALG_GEN_*`.
 - Não há opção de iniciar, reiniciar ou encerrar a execução além da pausa.
 - O nome do arquivo é sensível a diferenças de caixa em sistemas baseados em Linux.
 - O algoritmo usa 90% de chance de mutação em cada descendente.

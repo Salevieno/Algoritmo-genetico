@@ -13,10 +13,10 @@ public class MainAlgGen extends JFrame
     
     private void initUI() 
     {
-    	int[] WinDim = new int[] {715, 739};	// (700 + 15, 700 + 39) to account for the frame dimensions (15, 39)
-        setTitle("Star");          
+        int[] windowDimensions = new int[] {AppConfig.windowWidth(), AppConfig.windowHeight()};
+        setTitle(AppConfig.windowTitle());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(WinDim[0], WinDim[1]);
+        setSize(windowDimensions[0], windowDimensions[1]);
         setLocationRelativeTo(null);    
         add(new AlgGen());
     }
