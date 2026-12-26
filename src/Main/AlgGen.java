@@ -18,6 +18,7 @@ public class AlgGen extends JPanel implements ActionListener
 	private static final long serialVersionUID = 1L;
 	private Timer timer;		// Main timer of the genetic algorithm
 	private int populationSize = AppConfig.populationSize();
+	private int targetPopulationSize = populationSize;
 	private int run = 0, maxGenerations = AppConfig.maxGenerations();
 	private double selectionRate = AppConfig.selectionRate();
 	private double mutationChance = AppConfig.mutationChance();
@@ -28,6 +29,7 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[][] points;
 	private double[] CumAvrfitness = null;
 	private double Minfitness, Avrfitness, Maxfitness;
+	private int[] bestRoute;
 	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = true;
 	DrawFunctions DF;
 	
@@ -63,24 +65,44 @@ public class AlgGen extends JPanel implements ActionListener
 	{
 		if (run <= maxGenerations - 1)
         {
-			fitness = new double[populationSize];
-			for (int i = 0; i <= populationSize - 1; i += 1)
-			{
-				fitness[i] = CalcFitness(Chromosome[i], this.points);
-			}
-			rank = Rank(populationSize, fitness);
-			selectedOnes = SelectedOnes(populationSize, selectionRate, rank, Chromosome);
-			rank = Rank(populationSize, fitness);
-			Minfitness = Math.min(Minfitness, Utg.MinAbs(fitness));
-			Avrfitness = Utg.Avr(fitness);
-			Maxfitness = Math.max(Maxfitness, Utg.MaxAbs(fitness));
+			EvaluatePopulation();
 			CumAvrfitness = Utg.AddElem(CumAvrfitness, Avrfitness);
         }
 		if (run <= maxGenerations - 1)
         {
-			Chromosome = NewPop(populationSize, selectedOnes, selectionRate, this.points.length);
+			Chromosome = NewPop(targetPopulationSize, selectedOnes, selectionRate, this.points.length);
+			populationSize = targetPopulationSize;
 			run += 1;
         }
+	}
+
+	private void EvaluatePopulation()
+	{
+		fitness = new double[populationSize];
+		for (int i = 0; i < populationSize; i++)
+		{
+			fitness[i] = CalcFitness(Chromosome[i], points);
+		}
+		rank = Rank(populationSize, fitness);
+		selectedOnes = SelectedOnes(populationSize, selectionRate, rank, Chromosome);
+		bestRoute = Arrays.copyOf(Chromosome[rank[0]], points.length);
+		Minfitness = Math.min(Minfitness, Utg.MinAbs(fitness));
+		Avrfitness = Utg.Avr(fitness);
+		Maxfitness = Math.max(Maxfitness, Utg.MaxAbs(fitness));
+	}
+
+	public int getTargetPopulationSize()
+	{
+		return targetPopulationSize;
+	}
+
+	public void updateConfiguration(int targetPopulationSize, int maxGenerations,
+			double selectionRate, double mutationChance)
+	{
+		this.targetPopulationSize = targetPopulationSize;
+		this.maxGenerations = maxGenerations;
+		this.selectionRate = selectionRate;
+		this.mutationChance = mutationChance;
 	}
 	
 	public int[][] Populate(int populationSize, int NumGenes)
@@ -127,7 +149,8 @@ public class AlgGen extends JPanel implements ActionListener
 	public int[][] SelectedOnes(int populationSize, double selectionRate, int[] rank, int[][] Chromosomes)
 	{
 		int[][] Selected = null;
-		for (int i = 0; i <= selectionRate*populationSize - 1; i += 1)
+		int numParents = Math.max(1, (int)(selectionRate * populationSize));
+		for (int i = 0; i < numParents; i += 1)
 		{
 			Selected = Utg.AddElem(Selected, Chromosomes[rank[i]]);
 		}
@@ -137,15 +160,16 @@ public class AlgGen extends JPanel implements ActionListener
 	public int[][] NewPop(int populationSize, int[][] parents, double selectionRate, int NumGenes)
 	{
 		int[][] newPop = null;
-		int NumParents = (int)(selectionRate*populationSize);
-		for (int i = 0; i <= NumParents - 1; i += 1)
+		int numParents = Math.min(parents.length, Math.max(1, (int)(selectionRate * populationSize)));
+		int retainedParents = Math.min(numParents, populationSize);
+		for (int i = 0; i < retainedParents; i += 1)
 		{
 			newPop = Utg.AddElem(newPop, parents[i]);
 		}
-		for (int i = NumParents; i <= populationSize - 1; i += 1)
+		for (int i = retainedParents; i < populationSize; i += 1)
 		{
-			int parent1 = (int) (Math.random()*NumParents);
-			int parent2 = (int) (Math.random()*NumParents);
+			int parent1 = (int) (Math.random() * parents.length);
+			int parent2 = (int) (Math.random() * parents.length);
 			int[] NewChromosome = Breed(parents[parent1], parents[parent2], NumGenes);
 			NewChromosome = mutation3(NewChromosome, NumGenes);
 			newPop = Utg.AddElem(newPop, NewChromosome);
@@ -217,8 +241,8 @@ public class AlgGen extends JPanel implements ActionListener
 		double[] x = new double[points.length + 1], y = new double[points.length + 1];
 		for (int p = 0; p <= points.length - 1; p += 1)
 		{
-			x[p] = points[Chromosome[rank[0]][p]][0];
-			y[p] = points[Chromosome[rank[0]][p]][1];
+			x[p] = points[bestRoute[p]][0];
+			y[p] = points[bestRoute[p]][1];
 		}
 		x[points.length] = x[0];
 		y[points.length] = y[0];

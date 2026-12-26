@@ -12,6 +12,7 @@ O programa cria uma população de percursos possíveis, calcula a distância to
 - 🔄 Até 4.000 gerações por execução
 - 📊 Gráfico da adaptabilidade da população
 - 📝 Dados de entrada editáveis em arquivo CSV
+- 🎚️ Ajuste interativo dos parâmetros do algoritmo na faixa inferior da janela
 - ⏸️ Execução pausável pela tecla **Pause**
 
 ## 🔍 Como funciona
@@ -82,7 +83,7 @@ Os parâmetros principais estão em `application.properties`. As variáveis de a
 | `algorithm.updateIntervalMillis` | `ALG_GEN_UPDATE_INTERVAL_MILLIS` | 40 |
 | `input.file` | `ALG_GEN_INPUT_FILE` | Input.txt |
 | `ui.windowWidth` | `ALG_GEN_WINDOW_WIDTH` | 715 |
-| `ui.windowHeight` | `ALG_GEN_WINDOW_HEIGHT` | 739 |
+| `ui.windowHeight` | `ALG_GEN_WINDOW_HEIGHT` | 1020 |
 | `ui.windowTitle` | `ALG_GEN_WINDOW_TITLE` | Star |
 | `ui.showGraphs` | `ALG_GEN_SHOW_GRAPHS` | true |
 
@@ -95,6 +96,10 @@ $env:ALG_GEN_MUTATION_CHANCE="0.75"
 $env:ALG_GEN_INPUT_FILE="Input.txt"
 java -cp bin Main.MainAlgGen
 ```
+
+Durante a execução, os sliders na faixa inferior ajustam população, limite de gerações e taxas de seleção e mutação. As alterações são aplicadas na geração seguinte; o novo tamanho da população passa a valer ao criar essa geração.
+
+A janela respeita o tamanho configurado até o limite da área de trabalho disponível, mantendo a faixa de controles visível em telas menores.
 
 ## 🗂️ Estrutura do projeto
 

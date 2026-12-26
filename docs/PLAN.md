@@ -6,7 +6,7 @@ Este documento registra a implementação existente e organiza as próximas melh
 
 O projeto é uma aplicação Java Swing para resolver uma instância do problema do caixeiro viajante por meio de um algoritmo genético.
 
-- `MainAlgGen` cria uma janela de 715 x 739 pixels e inicia o painel `AlgGen`.
+- `MainAlgGen` cria uma janela de 715 x 1020 pixels por padrão, limitada à área de trabalho disponível, e reserva a faixa inferior para controles da evolução.
 - `AlgGen` cria uma população de 300 cromossomos.
 - Cada cromossomo é uma permutação dos índices dos pontos carregados.
 - A adaptabilidade corresponde à distância circular total da rota.
@@ -21,7 +21,7 @@ Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O pr
 ## Limitações conhecidas
 
 - Não há testes automatizados.
-- Não existe interface gráfica para alterar população, taxas, número de gerações ou arquivo de entrada; esses valores podem ser definidos em `application.properties` ou pelas variáveis de ambiente `ALG_GEN_*`.
+- Não existe interface gráfica para alterar o arquivo de entrada; população, taxas e limite de gerações podem ser ajustados pelos controles durante a execução.
 - Não há opção de iniciar, reiniciar ou encerrar a execução além da pausa.
 - O nome do arquivo é sensível a diferenças de caixa em sistemas baseados em Linux.
 - O algoritmo usa 90% de chance de mutação em cada descendente.
@@ -56,7 +56,7 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
 ### Prioridade 2: experiência da aplicação
 
 1. Adicionar controles visíveis para iniciar, pausar, reiniciar e encerrar.
-2. Permitir configurar população, taxa de seleção, taxa de mutação e número de gerações.
+2. Permitir configurar população, taxa de seleção, taxa de mutação e número de gerações pela interface. (Concluído.)
 3. Permitir selecionar o arquivo de pontos pela interface.
 4. Exibir melhor fitness, fitness médio e progresso percentual por geração.
 5. Permitir exportar ou capturar o melhor percurso.
