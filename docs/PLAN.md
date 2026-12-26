@@ -7,7 +7,8 @@ Este documento registra a implementação existente e organiza as próximas melh
 O projeto é uma aplicação Java Swing para resolver uma instância do problema do caixeiro viajante por meio de um algoritmo genético.
 
 - `MainAlgGen` cria uma janela de 715 x 1020 pixels por padrão, limitada à área de trabalho disponível, e reserva a faixa inferior para controles da evolução.
-- `AlgGen` cria uma população de 300 cromossomos.
+- `GeneticAlgorithm` cria a população, avalia as rotas e realiza seleção, cruzamento e mutação.
+- `CentralPanel` cuida do desenho e das interações visuais; `FooterPanel` controla o algoritmo sem depender do painel central.
 - Cada cromossomo é uma permutação dos índices dos pontos carregados.
 - A adaptabilidade corresponde à distância circular total da rota.
 - 50% da população é selecionada como conjunto de pais.
@@ -64,9 +65,9 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
 
 ### Prioridade 3: qualidade do algoritmo
 
-1. Separar as regras evolutivas da apresentação gráfica.
+1. Separar as regras evolutivas da apresentação gráfica. (Concluído: `GeneticAlgorithm` concentra o estado e as operações evolutivas.)
 2. Substituir a implementação duplicada de vetores por coleções Java adequadas. (Concluído: os vetores não são mais redimensionados por `Utg.AddElem`.)
-3. Criar uma API interna com população, fitness, seleção, cruzamento e mutação.
+3. Criar uma API interna com população, fitness, seleção, cruzamento e mutação. (Concluído em `GeneticAlgorithm`.)
 4. Tornar o gerador aleatório configurável para permitir testes determinísticos.
 5. Implementar ranking sem ambiguidade para fitness repetidos.
 6. Comparar operadores de cruzamento e mutação de forma reproduzível.

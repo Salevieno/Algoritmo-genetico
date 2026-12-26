@@ -43,15 +43,15 @@ O ciclo principal realiza:
 
 1. Importe a pasta do repositório como projeto Java existente.
 2. Confirme que o JRE configurado é o Java 25.
-3. Execute `src/Main/MainAlgGen.java` como **Java Application**.
+3. Execute `src/main/Main.java` como **Java Application**.
 
 ### 💻 Linha de comando
 
 Na raiz do projeto, execute:
 
 ```powershell
-javac -encoding windows-1252 --release 25 -d bin src\Main\*.java src\Graphics\*.java
-java -cp bin Main.MainAlgGen
+javac -encoding windows-1252 --release 25 -d bin src\main\*.java src\graphics\*.java src\ui\*.java
+java -cp bin main.Main
 ```
 
 💡 Mantenha o terminal na raiz do repositório: a aplicação procura `input.txt` no diretório de trabalho atual. No Windows, `Input.txt` e `input.txt` são resolvidos pelo mesmo nome.
@@ -112,13 +112,18 @@ A área retangular do melhor caminho representa 200 × 200 m, com origem (0,00; 
 
 ```text
 src/
-├── Main/
-│   ├── AlgGen.java       # Ciclo evolutivo e interface da aplicação
-│   ├── MainAlgGen.java   # Janela principal e ponto de entrada
-│   ├── AlgGenUtils.java  # Utilitários específicos do algoritmo genético
-│   └── Utg.java          # Utilitários genéricos para arquivos, matrizes, números e listas
-└── Graphics/
-    └── DrawFunctions.java # Desenho de pontos, linhas e gráficos
+├── main/
+│   ├── GeneticAlgorithm.java # Lógica evolutiva e estado do problema
+│   ├── Main.java            # Ponto de entrada
+│   ├── AppConfig.java       # Configuração da aplicação
+│   └── Utg.java             # Utilitários genéricos
+├── ui/
+│   ├── CentralPanel.java    # Desenho e interação com o usuário
+│   ├── FooterPanel.java     # Controles da evolução
+│   ├── HeaderPanel.java
+│   └── MainFrame.java       # Composição da janela
+└── graphics/
+    └── DrawFunctions.java   # Desenho de pontos, linhas e gráficos
 ```
 
 Os arquivos compilados são gerados localmente em `bin/` e não são versionados.

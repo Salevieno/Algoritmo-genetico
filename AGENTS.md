@@ -10,11 +10,14 @@ Antes de implementar uma funcionalidade, entenda como ela se relaciona com os ob
 
 ## 2. Estrutura e responsabilidades
 
-- `src/Main/MainAlgGen.java`: janela principal Swing e ponto de entrada da aplicacao.
-- `src/Main/AlgGen.java`: ciclo evolutivo, cromossomos, fitness, selecao, reproducao, mutacao e desenho dos resultados.
-- `src/Main/AlgGenUtils.java`: utilitarios especificos para a criacao aleatoria de genes e cromossomos.
-- `src/Main/Utg.java`: utilitarios genericos para arquivos, colecoes, matrizes, estatisticas e operacoes numericas.
-- `src/Graphics/DrawFunctions.java`: desenho de texto, pontos, linhas, retangulos e graficos.
+- `src/main/Main.java`: ponto de entrada da aplicacao.
+- `src/main/GeneticAlgorithm.java`: cromossomos, fitness, selecao, reproducao, mutacao e estado da evolucao.
+- `src/main/AppConfig.java`: configuracao da aplicacao.
+- `src/main/Utg.java`: utilitarios genericos para arquivos, colecoes, matrizes, estatisticas e operacoes numericas.
+- `src/ui/CentralPanel.java`: desenho e interacoes visuais da area central.
+- `src/ui/FooterPanel.java`: controles da evolucao, integrados diretamente com `GeneticAlgorithm`.
+- `src/ui/MainFrame.java`: composicao da janela principal.
+- `src/graphics/DrawFunctions.java`: desenho de texto, pontos, linhas, retangulos e graficos.
 - `Input.txt`: coordenadas dos pontos, no formato `x,y`.
 - `bin/`: artefatos gerados; nao editar ou adicionar codigo-fonte nesse diretorio.
 - `docs/PLAN.md`: estado atual, limitacoes conhecidas e backlog planejado.
@@ -105,8 +108,8 @@ Qualquer teste novo deve ser pequeno, deterministico e coerente com o JDK utiliz
 Comandos atuais, a partir da raiz do repositorio:
 
 ```powershell
-javac -encoding windows-1252 --release 25 -d bin src\Main\*.java src\Graphics\*.java
-java -cp bin Main.MainAlgGen
+javac -encoding windows-1252 --release 25 -d bin src\main\*.java src\graphics\*.java src\ui\*.java
+java -cp bin main.Main
 ```
 
 Esses comandos sao uteis para validar compilacao e inicializacao. Ao introduzir Maven ou Gradle, substitua as instrucoes por comandos de build do novo sistema e atualize esta documentacao.
