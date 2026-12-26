@@ -57,9 +57,10 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
 1. Adicionar controles visíveis para iniciar, pausar, reiniciar e encerrar. (Concluído.)
 2. Permitir configurar população, taxa de seleção, taxa de mutação e número de gerações pela interface. (Concluído.)
 3. Permitir selecionar o arquivo de pontos pela interface. (Concluído.)
-4. Exibir melhor fitness, fitness médio e progresso percentual por geração.
-5. Permitir exportar ou capturar o melhor percurso.
-6. Melhorar o layout para suportar diferentes resoluções.
+4. Permitir adicionar pontos pela área do melhor caminho e exibir coordenadas em metros. (Concluído.)
+5. Exibir melhor fitness, fitness médio e progresso percentual por geração.
+6. Permitir exportar ou capturar o melhor percurso.
+7. Melhorar o layout para suportar diferentes resoluções.
 
 ### Prioridade 3: qualidade do algoritmo
 

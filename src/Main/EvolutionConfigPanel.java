@@ -176,6 +176,7 @@ public final class EvolutionConfigPanel extends JPanel
 			updateInputFileLabel();
 			updateActionButtons();
 		});
+		algorithm.addPropertyChangeListener("points", event -> updateActionButtons());
 
 		ChangeListener listener = event ->
 		{

@@ -14,6 +14,7 @@ O programa cria uma população de percursos possíveis, calcula a distância to
 - 📝 Dados de entrada editáveis em arquivo CSV
 - 🎚️ Ajuste interativo dos parâmetros do algoritmo na faixa inferior da janela
 - 📂 Seleção do arquivo de pontos pela interface
+- 🖱️ Adição de pontos clicando na área do melhor caminho, com coordenadas em metros
 - ⏸️ Execução pausável pela tecla **Pause**
 - ▶️ Botão alternável para iniciar/retomar e pausar; a análise começa pausada
 - 🔄 Controles para reiniciar e encerrar a análise
@@ -104,6 +105,8 @@ Durante a execução, os sliders na faixa inferior ajustam população, limite d
 A janela respeita o tamanho configurado até o limite da área de trabalho disponível, mantendo a faixa de controles visível em telas menores.
 
 O programa inicia sem um arquivo carregado. Use **Selecionar arquivo** para carregar pelo menos três pontos antes de iniciar ou reiniciar a análise.
+
+A área retangular do melhor caminho representa 200 × 200 m, com origem (0,00; 0,00) no canto inferior esquerdo e escala de 1 px por metro. Mova o cursor sobre a área para ver as coordenadas com duas casas decimais e clique para adicionar um ponto. Carregar outro arquivo substitui a lista atual; os pontos adicionados depois do carregamento são mantidos junto dela.
 
 ## 🗂️ Estrutura do projeto
 
