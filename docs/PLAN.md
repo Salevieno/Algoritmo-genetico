@@ -22,7 +22,7 @@ Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O pr
 ## Limitações conhecidas
 
 - Não há testes automatizados.
-- Não existe interface gráfica para alterar o arquivo de entrada; população, taxas e limite de gerações podem ser ajustados pelos controles durante a execução.
+- População, taxas e limite de gerações podem ser ajustados pelos controles durante a execução.
 - O nome do arquivo é sensível a diferenças de caixa em sistemas baseados em Linux.
 - O algoritmo usa 90% de chance de mutação em cada descendente.
 - `mutation()` e `mutation2()` não são usados pelo fluxo principal, que utiliza `mutation3()`.
@@ -57,7 +57,7 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
 
 1. Adicionar controles visíveis para iniciar, pausar, reiniciar e encerrar. (Concluído.)
 2. Permitir configurar população, taxa de seleção, taxa de mutação e número de gerações pela interface. (Concluído.)
-3. Permitir selecionar o arquivo de pontos pela interface.
+3. Permitir selecionar o arquivo de pontos pela interface. (Concluído.)
 4. Exibir melhor fitness, fitness médio e progresso percentual por geração.
 5. Permitir exportar ou capturar o melhor percurso.
 6. Melhorar o layout para suportar diferentes resoluções.

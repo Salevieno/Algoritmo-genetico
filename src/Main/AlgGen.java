@@ -7,6 +7,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.File;
+import java.nio.file.Path;
 import java.util.Arrays;
 
 import javax.swing.JPanel;
@@ -26,11 +28,12 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[] fitness;
 	private int[][] selectedOnes;
 	private int[] rank;
-	private double[][] points;
 	private double[] CumAvrfitness = null;
 	private double Minfitness, Avrfitness, Maxfitness;
 	private int[] bestRoute;
 	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = false;
+	private String inputFile = null;
+	private double[][] points = new double[0][0];
 	DrawFunctions DF;
 	
 	public AlgGen() 
@@ -52,22 +55,57 @@ public class AlgGen extends JPanel implements ActionListener
 		Avrfitness = 0;
 		rank = null;
 		selectedOnes = null;
-		String[][] InputData = Utg.ReadcsvFile(AppConfig.inputFile());
-		points = new double[InputData.length][2];
-		for (int p = 0; p <= InputData.length - 1; p += 1)
+		bestRoute = null;
+		fitness = new double[0];
+		Chromosome = null;
+		if (inputFile == null)
 		{
-			for (int c = 0; c <= 2 - 1; c += 1)
-			{
-				points[p][c] = Double.parseDouble(InputData[p][c]);
-			}
+			points = new double[0][0];
+			return;
+		}
+		points = Utg.ReadPointsFile(Path.of(inputFile));
+		if (points.length < 3)
+		{
+			throw new IllegalArgumentException("O arquivo precisa conter pelo menos 3 pontos.");
 		}
 		Chromosome = Populate(populationSize, points.length);
 		fitness = new double[populationSize];
 		EvaluatePopulation();
 	}
 
-	public void start()
+	public void loadPointsFile(File selectedFile)
 	{
+		Path selectedPath = selectedFile.toPath().toAbsolutePath().normalize();
+		double[][] selectedPoints = Utg.ReadPointsFile(selectedPath);
+		if (selectedPoints.length < 3)
+		{
+			throw new IllegalArgumentException("O arquivo precisa conter pelo menos 3 pontos.");
+		}
+		pause();
+		String previousInputFile = inputFile;
+		inputFile = selectedPath.toString();
+		Initialize();
+		firePropertyChange("inputFile", previousInputFile, inputFile);
+		repaint();
+	}
+
+	public boolean hasPoints()
+	{
+		return points != null && points.length >= 3;
+	}
+
+	public String getInputFile()
+	{
+		return inputFile;
+	}
+
+	public boolean start()
+	{
+		if (!hasPoints())
+		{
+			pause();
+			return false;
+		}
 		boolean wasRunning = programIsRunning;
 		programIsRunning = true;
 		if (!timer.isRunning())
@@ -79,6 +117,7 @@ public class AlgGen extends JPanel implements ActionListener
 			firePropertyChange("running", false, true);
 		}
 		repaint();
+		return true;
 	}
 
 	public void pause()
@@ -96,22 +135,25 @@ public class AlgGen extends JPanel implements ActionListener
 		repaint();
 	}
 
-	public void togglePause()
+	public boolean togglePause()
 	{
 		if (programIsRunning)
 		{
 			pause();
+			return true;
 		}
-		else
-		{
-			start();
-		}
+		return start();
 	}
 
-	public void restart()
+	public boolean restart()
 	{
+		pause();
+		if (!hasPoints())
+		{
+			return false;
+		}
 		Initialize();
-		start();
+		return start();
 	}
 
 	public boolean isRunning()
@@ -293,6 +335,13 @@ public class AlgGen extends JPanel implements ActionListener
 	
 	public void DrawRunResults()
 	{
+		if (!hasPoints())
+		{
+			DF.DrawText(new int[] {50, 50},
+					"Selecione um arquivo com pelo menos 3 pontos",
+					"Left", 0, "Bold", 18, Color.blue);
+			return;
+		}
 		DF.DrawText(new int[] {50, 50}, "Rodada: " + String.valueOf(run), "Left", 0, "Bold", 18, Color.blue);
 		DF.DrawBarGraph(new int[] {50, 600}, "Adaptabilidade", new int[] {600, 200}, Color.blue, fitness, Maxfitness);
 		DF.PlotPoints(new int[] {50, 350}, "Pontos", new int[] {200, 200}, Color.blue, Color.black, Utg.Transpose(points)[0], Utg.Transpose(points)[1]);
@@ -314,11 +363,11 @@ public class AlgGen extends JPanel implements ActionListener
 		}
 		if (CumAvrfitness != null && 0 < CumAvrfitness.length)
 		{
-			DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade mï¿½dia", new double[][] {CumAvrfitness}, Maxfitness, new Color[] {Color.blue});
+			DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade m\u00E9dia", new double[][] {CumAvrfitness}, Maxfitness, new Color[] {Color.blue});
 		}
 		DF.DrawPolyLine(Utg.doubleArraytointArray(x), Utg.doubleArraytointArray(y), 2, Color.cyan);
-		DF.DrawText(new int[] {50, 80}, "Melhor adaptabilidade até o momento: " + String.valueOf(Utg.Round(Minfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
-		DF.DrawText(new int[] {50, 100}, "Adaptabilidade média da população: " + String.valueOf(Utg.Round(Avrfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
+		DF.DrawText(new int[] {50, 80}, "Melhor adaptabilidade at\u00E9 o momento: " + String.valueOf(Utg.Round(Minfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
+		DF.DrawText(new int[] {50, 100}, "Adaptabilidade m\u00E9dia da popula\u00E7\u00E3o: " + String.valueOf(Utg.Round(Avrfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
 	}
 	
 	@Override

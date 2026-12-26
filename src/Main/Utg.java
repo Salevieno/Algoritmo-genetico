@@ -9,9 +9,72 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Utg
 {
+	public static double[][] ReadPointsFile(Path file)
+	{
+		List<double[]> points = new ArrayList<double[]>();
+		try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8))
+		{
+			String line;
+			int lineNumber = 0;
+			while ((line = reader.readLine()) != null)
+			{
+				lineNumber += 1;
+				String trimmedLine = line.trim();
+				if (trimmedLine.startsWith("_"))
+				{
+					break;
+				}
+				if (trimmedLine.isEmpty())
+				{
+					throw new IllegalArgumentException(
+							"linha " + lineNumber + " esta vazia.");
+				}
+
+				String[] coordinates = trimmedLine.split(",", -1);
+				if (coordinates.length != 2)
+				{
+					throw new IllegalArgumentException(
+							"linha " + lineNumber + " deve conter exatamente duas coordenadas separadas por virgula.");
+				}
+
+				try
+				{
+					double x = Double.parseDouble(coordinates[0].trim());
+					double y = Double.parseDouble(coordinates[1].trim());
+					if (!Double.isFinite(x) || !Double.isFinite(y))
+					{
+						throw new NumberFormatException("coordenada nao finita");
+					}
+					points.add(new double[] {x, y});
+				}
+				catch (NumberFormatException e)
+				{
+					throw new IllegalArgumentException(
+							"linha " + lineNumber + " contem coordenadas numericas invalidas.", e);
+				}
+			}
+		}
+		catch (IOException e)
+		{
+			throw new IllegalArgumentException(
+					"Nao foi possivel ler o arquivo: " + file, e);
+		}
+
+		if (points.isEmpty())
+		{
+			throw new IllegalArgumentException("O arquivo nao contem pontos.");
+		}
+		return points.toArray(new double[points.size()][]);
+	}
+
 	public static String[][] ReadcsvFile(String FileName)
 	{
 		BufferedReader br = null;

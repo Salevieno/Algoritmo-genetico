@@ -13,6 +13,7 @@ O programa cria uma população de percursos possíveis, calcula a distância to
 - 📊 Gráfico da adaptabilidade da população
 - 📝 Dados de entrada editáveis em arquivo CSV
 - 🎚️ Ajuste interativo dos parâmetros do algoritmo na faixa inferior da janela
+- 📂 Seleção do arquivo de pontos pela interface
 - ⏸️ Execução pausável pela tecla **Pause**
 - ▶️ Botão alternável para iniciar/retomar e pausar; a análise começa pausada
 - 🔄 Controles para reiniciar e encerrar a análise
@@ -102,6 +103,8 @@ java -cp bin Main.MainAlgGen
 Durante a execução, os sliders na faixa inferior ajustam população, limite de gerações e taxas de seleção e mutação. As alterações são aplicadas na geração seguinte; o novo tamanho da população passa a valer ao criar essa geração.
 
 A janela respeita o tamanho configurado até o limite da área de trabalho disponível, mantendo a faixa de controles visível em telas menores.
+
+O programa inicia sem um arquivo carregado. Use **Selecionar arquivo** para carregar pelo menos três pontos antes de iniciar ou reiniciar a análise.
 
 ## 🗂️ Estrutura do projeto
 

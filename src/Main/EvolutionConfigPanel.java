@@ -5,15 +5,19 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Insets;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.SwingConstants;
 import javax.swing.event.ChangeListener;
 import javax.swing.SwingUtilities;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.JOptionPane;
 
 public final class EvolutionConfigPanel extends JPanel
 {
@@ -33,6 +37,8 @@ public final class EvolutionConfigPanel extends JPanel
 	private final JLabel selectionValue = new JLabel();
 	private final JLabel mutationValue = new JLabel();
 	private final JButton runButton = new JButton("Iniciar");
+	private final JButton restartButton = new JButton("Reiniciar");
+	private final JLabel inputFileLabel = new JLabel();
 
 	public EvolutionConfigPanel(AlgGen algorithm)
 	{
@@ -73,20 +79,80 @@ public final class EvolutionConfigPanel extends JPanel
 		controls.add(createControl("Chance de muta\u00E7\u00E3o", mutationSlider, mutationValue));
 		add(controls, BorderLayout.CENTER);
 
-		JPanel actions = new JPanel(new GridLayout(1, 3, 10, 0));
+		JPanel actions = new JPanel(new GridLayout(2, 1, 0, 6));
 		actions.setOpaque(false);
+		JPanel fileActions = new JPanel(new BorderLayout(10, 0));
+		fileActions.setOpaque(false);
+		inputFileLabel.setForeground(MUTED);
+		inputFileLabel.setFont(inputFileLabel.getFont().deriveFont(Font.PLAIN, 11f));
+		updateInputFileLabel();
+		JButton selectFileButton = new JButton("Selecionar arquivo");
+		styleButton(selectFileButton, true);
+		selectFileButton.addActionListener(event ->
+		{
+			JFileChooser chooser = new JFileChooser();
+			chooser.setDialogTitle("Selecionar arquivo de pontos");
+			chooser.setFileFilter(new FileNameExtensionFilter(
+					"Arquivos de pontos (*.txt, *.csv)", "txt", "csv"));
+			String inputFile = algorithm.getInputFile();
+			if (inputFile != null)
+			{
+				java.nio.file.Path currentDirectory =
+						java.nio.file.Path.of(inputFile).toAbsolutePath().normalize().getParent();
+				if (currentDirectory != null)
+				{
+					chooser.setCurrentDirectory(currentDirectory.toFile());
+				}
+			}
+
+			if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION)
+			{
+				try
+				{
+					algorithm.loadPointsFile(chooser.getSelectedFile());
+					updateInputFileLabel();
+				}
+				catch (IllegalArgumentException ex)
+				{
+					JOptionPane.showMessageDialog(this,
+							ex.getMessage(),
+							"Arquivo de pontos invalido",
+							JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		fileActions.add(inputFileLabel, BorderLayout.CENTER);
+		fileActions.add(selectFileButton, BorderLayout.EAST);
+		actions.add(fileActions);
+
+		JPanel runActions = new JPanel(new GridLayout(1, 3, 12, 0));
+		runActions.setOpaque(false);
+		styleButton(runButton, true);
 		runButton.addActionListener(event ->
 		{
-			algorithm.togglePause();
+			if (!algorithm.togglePause())
+			{
+				JOptionPane.showMessageDialog(this,
+						"Selecione um arquivo com pelo menos 3 pontos antes de iniciar.",
+						"A analise nao pode iniciar",
+						JOptionPane.WARNING_MESSAGE);
+			}
 			updateActionButtons();
 		});
-		JButton restartButton = new JButton("Reiniciar");
+		styleButton(restartButton, false);
 		restartButton.addActionListener(event ->
 		{
-			algorithm.restart();
+			if (!algorithm.restart())
+			{
+				JOptionPane.showMessageDialog(this,
+						"Selecione um arquivo com pelo menos 3 pontos antes de reiniciar.",
+						"A analise nao pode reiniciar",
+						JOptionPane.WARNING_MESSAGE);
+			}
 			updateActionButtons();
 		});
 		JButton exitButton = new JButton("Encerrar");
+		styleButton(exitButton, false);
 		exitButton.addActionListener(event ->
 		{
 			java.awt.Window window = SwingUtilities.getWindowAncestor(this);
@@ -99,11 +165,17 @@ public final class EvolutionConfigPanel extends JPanel
 				System.exit(0);
 			}
 		});
-		actions.add(runButton);
-		actions.add(restartButton);
-		actions.add(exitButton);
+		runActions.add(runButton);
+		runActions.add(restartButton);
+		runActions.add(exitButton);
+		actions.add(runActions);
 		add(actions, BorderLayout.SOUTH);
 		algorithm.addPropertyChangeListener("running", event -> updateActionButtons());
+		algorithm.addPropertyChangeListener("inputFile", event ->
+		{
+			updateInputFileLabel();
+			updateActionButtons();
+		});
 
 		ChangeListener listener = event ->
 		{
@@ -127,6 +199,25 @@ public final class EvolutionConfigPanel extends JPanel
 	private void updateActionButtons()
 	{
 		runButton.setText(algorithm.isRunning() ? "Pausar" : "Iniciar");
+		runButton.setEnabled(algorithm.hasPoints() || algorithm.isRunning());
+		restartButton.setEnabled(algorithm.hasPoints());
+	}
+
+	private void updateInputFileLabel()
+	{
+		String inputFile = algorithm.getInputFile();
+		inputFileLabel.setText(inputFile == null
+				? "Nenhum arquivo selecionado"
+				: "Arquivo: " + java.nio.file.Path.of(inputFile).getFileName());
+	}
+
+	private void styleButton(JButton button, boolean primary)
+	{
+		button.setFont(button.getFont().deriveFont(Font.BOLD, 12f));
+		button.setForeground(primary ? new Color(245, 250, 252) : FOREGROUND);
+		button.setBackground(primary ? ACCENT : new Color(48, 61, 78));
+		button.setMargin(new Insets(8, 14, 8, 14));
+		button.setFocusPainted(false);
 	}
 
 	private JSlider createSlider(int minimum, int maximum, int value)
