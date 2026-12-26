@@ -80,14 +80,18 @@ public abstract class Utg
 		BufferedReader br = null;
 		String line = "";
 		String separator = ",";
-		String[][] Input = null;
+		List<String[]> input = null;
 		try
 		{
 			br = new BufferedReader(new FileReader(FileName));
 			line = br.readLine();
 			while (line != null & !line.contains("_"))
 			{
-				Input = AddElem(Input, line.split(separator));
+				if (input == null)
+				{
+					input = new ArrayList<String[]>();
+				}
+				input.add(line.split(separator));
 				line = br.readLine();
 			}
 		}
@@ -113,92 +117,7 @@ public abstract class Utg
 				}
 			}
 		}
-		return Input;
-	}
-
-	public static int RandomNewGene(int[] Chromosome, int Max)
-	{
-		int newgene = -1;
-		do
-		{
-			newgene = (int)(Math.random()*(Max + 1));
-		} while (ArrayContains(Chromosome, newgene));
-
-		return newgene;
-	}
-
-	public static int[] RandomChromosome(int NumGenes, int Max)
-	{
-		int[] Chromosome = null;
-		for (int g = 0; g <= NumGenes - 1; g += 1)
-		{
-			Chromosome = AddElem(Chromosome, RandomNewGene(Chromosome, Max));
-		}
-		return Chromosome;
-	}
-
-	public static int newRandomGene(int[] Chromosome, int Max)
-	{
-		int newgene = -1;
-		do
-		{
-			newgene = (int)(Math.random()*(Max + 1));
-		} while (ArrayContains(Chromosome, newgene));
-		return newgene;
-	}
-
-	public static double[] AddElem(double[] OriginalArray, double NewElem)
-	{
-		if (OriginalArray == null)
-		{
-			return new double[] {NewElem};
-		}
-		else
-		{
-			double[] NewArray = new double[OriginalArray.length + 1];
-			for (int i = 0; i <= OriginalArray.length - 1; i += 1)
-			{
-				NewArray[i] = OriginalArray[i];
-			}
-			NewArray[OriginalArray.length] = NewElem;
-			return NewArray;
-		}
-	}
-
-	public static String[][] AddElem(String[][] OriginalArray, String[] NewElem)
-	{
-		if (OriginalArray == null)
-		{
-			return new String[][] {NewElem};
-		}
-		else
-		{
-			String[][] NewArray = new String[OriginalArray.length + 1][];
-			for (int i = 0; i <= OriginalArray.length - 1; i += 1)
-			{
-				NewArray[i] = OriginalArray[i];
-			}
-			NewArray[OriginalArray.length] = NewElem;
-			return NewArray;
-		}
-	}
-
-	public static int[][] AddElem(int[][] OriginalArray, int[] NewElem)
-	{
-		if (OriginalArray == null)
-		{
-			return new int[][] {NewElem};
-		}
-		else
-		{
-			int[][] NewArray = new int[OriginalArray.length + 1][];
-			for (int i = 0; i <= OriginalArray.length - 1; i += 1)
-			{
-				NewArray[i] = OriginalArray[i];
-			}
-			NewArray[OriginalArray.length] = NewElem;
-			return NewArray;
-		}
+		return input == null ? null : input.toArray(String[][]::new);
 	}
 
 	public static double[][] Transpose(double[][] OriginalArray)
@@ -272,38 +191,6 @@ public abstract class Utg
 		return (int)(0.8*TextSize);
 	}
 
-	public static int partition(double Array[], int low, int high)
-	{
-		double pi = Array[high];
-		int i = (low-1);
-		for (int j=low; j<high; j++)
-		{
-			if (Array[j] <= pi)
-			{
-				i++;
-				double temp = Array[i];
-				Array[i] = Array[j];
-				Array[j] = temp;
-			}
-		}
-
-		double temp = Array[i+1];
-		Array[i+1] = Array[high];
-		Array[high] = temp;
-
-		return i+1;
-	}
-
-	public static void quick_sort(double Array[], int low, int high)
-	{
-		if (low < high)
-		{
-			int pi = partition(Array, low, high);
-			quick_sort(Array, low, pi-1);
-			quick_sort(Array, pi+1, high);
-		}
-	}
-
 	public static int[] doubleArraytointArray(double[] originalarray)
 	{
 		int[] newarray = new int[originalarray.length];
@@ -352,39 +239,6 @@ public abstract class Utg
 		}
 
 		return (double)sum / vector.length;
-	}
-
-	public static boolean ArrayContains(int[] Array, int value)
-	{
-		if (Array != null)
-		{
-			for (int i = 0; i <= Array.length - 1; i += 1)
-			{
-				if (Array[i] == value)
-				{
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
-	public static int[] AddElem(int[] OriginalArray, int NewElem)
-	{
-		if (OriginalArray == null)
-		{
-			return new int[] {NewElem};
-		}
-		else
-		{
-			int[] NewArray = new int[OriginalArray.length + 1];
-			for (int i = 0; i <= OriginalArray.length - 1; i += 1)
-			{
-				NewArray[i] = OriginalArray[i];
-			}
-			NewArray[OriginalArray.length] = NewElem;
-			return NewArray;
-		}
 	}
 
 	public static double dist(double[] PosA, double[] PosB)

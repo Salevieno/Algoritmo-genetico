@@ -54,11 +54,6 @@ public final class AppConfig
 		return getRate("algorithm.mutationChance", "ALG_GEN_MUTATION_CHANCE", true);
 	}
 
-	public static int updateIntervalMillis()
-	{
-		return getPositiveInt("algorithm.updateIntervalMillis", "ALG_GEN_UPDATE_INTERVAL_MILLIS");
-	}
-
 	public static String inputFile()
 	{
 		return getRequiredString("input.file", "ALG_GEN_INPUT_FILE");

@@ -12,7 +12,8 @@ Antes de implementar uma funcionalidade, entenda como ela se relaciona com os ob
 
 - `src/Main/MainAlgGen.java`: janela principal Swing e ponto de entrada da aplicacao.
 - `src/Main/AlgGen.java`: ciclo evolutivo, cromossomos, fitness, selecao, reproducao, mutacao e desenho dos resultados.
-- `src/Main/Utg.java`: utilitarios compartilhados para arquivos, colecoes, matrizes, estatisticas e operacoes numericas.
+- `src/Main/AlgGenUtils.java`: utilitarios especificos para a criacao aleatoria de genes e cromossomos.
+- `src/Main/Utg.java`: utilitarios genericos para arquivos, colecoes, matrizes, estatisticas e operacoes numericas.
 - `src/Graphics/DrawFunctions.java`: desenho de texto, pontos, linhas, retangulos e graficos.
 - `Input.txt`: coordenadas dos pontos, no formato `x,y`.
 - `bin/`: artefatos gerados; nao editar ou adicionar codigo-fonte nesse diretorio.

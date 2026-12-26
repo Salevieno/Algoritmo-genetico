@@ -9,7 +9,11 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -28,7 +32,7 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[] fitness;
 	private int[][] selectedOnes;
 	private int[] rank;
-	private double[] CumAvrfitness = null;
+	private final List<Double> CumAvrfitness = new ArrayList<Double>();
 	private double Minfitness, Avrfitness, Maxfitness;
 	private int[] bestRoute;
 	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = false;
@@ -39,8 +43,7 @@ public class AlgGen extends JPanel implements ActionListener
 	public AlgGen() 
 	{		
 		Initialize();
-		int updateIntervalMillis = AppConfig.updateIntervalMillis();
-		timer = new Timer(updateIntervalMillis, this);
+		timer = new Timer(0, this);
 		addKeyListener(new TAdapter());
 		setFocusable(true);
 	}
@@ -49,7 +52,7 @@ public class AlgGen extends JPanel implements ActionListener
 	{
 		populationSize = targetPopulationSize;
 		run = 0;
-		CumAvrfitness = null;
+		CumAvrfitness.clear();
 		Minfitness = 99999;
 		Maxfitness = -99999;
 		Avrfitness = 0;
@@ -166,7 +169,7 @@ public class AlgGen extends JPanel implements ActionListener
 		if (run <= maxGenerations - 1)
         {
 			EvaluatePopulation();
-			CumAvrfitness = Utg.AddElem(CumAvrfitness, Avrfitness);
+			CumAvrfitness.add(Avrfitness);
         }
 		if (run <= maxGenerations - 1)
         {
@@ -207,14 +210,14 @@ public class AlgGen extends JPanel implements ActionListener
 	
 	public int[][] Populate(int populationSize, int NumGenes)
 	{
-		int[][] Chromosomes = null;
+		List<int[]> chromosomes = new ArrayList<int[]>();
 		for (int i = 0; i <= populationSize - 1; i += 1)
 		{
-			int[] NewChromosome = Utg.RandomChromosome(NumGenes, NumGenes - 1);
-			Chromosomes = Utg.AddElem(Chromosomes, NewChromosome);
+			int[] NewChromosome = randomChromosome(NumGenes, NumGenes - 1);
+			chromosomes.add(NewChromosome);
 		}
-		
-		return Chromosomes;
+
+		return chromosomes.isEmpty() ? null : chromosomes.toArray(int[][]::new);
 	}
 	
 	public double CalcFitness(int[] Chromosome, double[][] points)
@@ -229,42 +232,42 @@ public class AlgGen extends JPanel implements ActionListener
 		
 	public int[] Rank(int populationSize, double[] fitness)
 	{
-		int[] rank = null;
+		List<Integer> rank = new ArrayList<Integer>();
 		double[] fit = Arrays.copyOf(fitness, fitness.length);
-		Utg.quick_sort(fit, 0, populationSize - 1);
+		quick_sort(fit, 0, populationSize - 1);
 		for (int p = 0; p <= populationSize - 1; p += 1)
 		{
 			for (int p2 = 0; p2 <= populationSize - 1; p2 += 1)
 			{
 				if (fitness[p2] == fit[p])
 				{
-					rank = Utg.AddElem(rank, p2);
+					rank.add(p2);
 					p2 = populationSize - 1;
 				}
 			}
 		}
-		return rank;
+		return rank.isEmpty() ? null : rank.stream().mapToInt(Integer::intValue).toArray();
 	}
 	
 	public int[][] SelectedOnes(int populationSize, double selectionRate, int[] rank, int[][] Chromosomes)
 	{
-		int[][] Selected = null;
+		List<int[]> selected = new ArrayList<int[]>();
 		int numParents = Math.max(1, (int)(selectionRate * populationSize));
 		for (int i = 0; i < numParents; i += 1)
 		{
-			Selected = Utg.AddElem(Selected, Chromosomes[rank[i]]);
+			selected.add(Chromosomes[rank[i]]);
 		}
-		return Selected;
+		return selected.toArray(int[][]::new);
 	}
 	
 	public int[][] NewPop(int populationSize, int[][] parents, double selectionRate, int NumGenes)
 	{
-		int[][] newPop = null;
+		List<int[]> newPop = new ArrayList<int[]>();
 		int numParents = Math.min(parents.length, Math.max(1, (int)(selectionRate * populationSize)));
 		int retainedParents = Math.min(numParents, populationSize);
 		for (int i = 0; i < retainedParents; i += 1)
 		{
-			newPop = Utg.AddElem(newPop, parents[i]);
+			newPop.add(parents[i]);
 		}
 		for (int i = retainedParents; i < populationSize; i += 1)
 		{
@@ -272,21 +275,22 @@ public class AlgGen extends JPanel implements ActionListener
 			int parent2 = (int) (Math.random() * parents.length);
 			int[] NewChromosome = Breed(parents[parent1], parents[parent2], NumGenes);
 			NewChromosome = mutation3(NewChromosome, NumGenes);
-			newPop = Utg.AddElem(newPop, NewChromosome);
+			newPop.add(NewChromosome);
 		}
 		
-		return newPop;
+		return newPop.isEmpty() ? null : newPop.toArray(int[][]::new);
 	}
 	
 	public int[] Breed(int[] parent1, int[] parent2, int NumGenes)
 	{
-		int[] NewGenes = null;
+		List<Integer> newGenes = new ArrayList<Integer>();
+		Set<Integer> usedGenes = new HashSet<Integer>();
 		for (int g = 0; g <= parent1.length - 1; g += 1)
 		{
 			int newgene = -1;
 			if (Math.random() <= 0.5)
 			{
-				if (!Utg.ArrayContains(NewGenes, parent2[g]))
+				if (!usedGenes.contains(parent2[g]))
 				{
 					newgene = parent2[g];
 				}
@@ -297,7 +301,7 @@ public class AlgGen extends JPanel implements ActionListener
 			}
 			else
 			{
-				if (!Utg.ArrayContains(NewGenes, parent1[g]))
+				if (!usedGenes.contains(parent1[g]))
 				{
 					newgene = parent1[g];
 				}
@@ -306,17 +310,20 @@ public class AlgGen extends JPanel implements ActionListener
 					newgene = parent2[g];
 				}
 			}
-			if (!Utg.ArrayContains(NewGenes, newgene))
+			if (!usedGenes.contains(newgene))
 			{
-				NewGenes = Utg.AddElem(NewGenes, newgene);
+				newGenes.add(newgene);
+				usedGenes.add(newgene);
 			}
 			else
 			{
-				NewGenes = Utg.AddElem(NewGenes, Utg.newRandomGene(NewGenes, NumGenes - 1));
+				newgene = newRandomGene(usedGenes, NumGenes - 1);
+				newGenes.add(newgene);
+				usedGenes.add(newgene);
 			}
 		}
 		
-		return NewGenes;
+		return newGenes.isEmpty() ? null : newGenes.stream().mapToInt(Integer::intValue).toArray();
 	}
 	
 	public int[] mutation3(int[] Chromosome, int NumGenes)
@@ -332,7 +339,62 @@ public class AlgGen extends JPanel implements ActionListener
 		}
 		return MutatedChromosome;
 	}
-	
+
+	private static int newRandomGene(Set<Integer> usedGenes, int Max)
+	{
+		int newgene = -1;
+		do
+		{
+			newgene = (int)(Math.random()*(Max + 1));
+		} while (usedGenes.contains(newgene));
+		return newgene;
+	}
+
+	private static int[] randomChromosome(int NumGenes, int Max)
+	{
+		List<Integer> chromosome = new ArrayList<Integer>();
+		Set<Integer> usedGenes = new HashSet<Integer>();
+		for (int g = 0; g <= NumGenes - 1; g += 1)
+		{
+			int gene = newRandomGene(usedGenes, Max);
+			chromosome.add(gene);
+			usedGenes.add(gene);
+		}
+		return chromosome.isEmpty() ? null : chromosome.stream().mapToInt(Integer::intValue).toArray();
+	}
+
+	private static int partition(double Array[], int low, int high)
+	{
+		double pi = Array[high];
+		int i = (low-1);
+		for (int j=low; j<high; j++)
+		{
+			if (Array[j] <= pi)
+			{
+				i++;
+				double temp = Array[i];
+				Array[i] = Array[j];
+				Array[j] = temp;
+			}
+		}
+
+		double temp = Array[i+1];
+		Array[i+1] = Array[high];
+		Array[high] = temp;
+
+		return i+1;
+	}
+
+	private static void quick_sort(double Array[], int low, int high)
+	{
+		if (low < high)
+		{
+			int pi = partition(Array, low, high);
+			quick_sort(Array, low, pi-1);
+			quick_sort(Array, pi+1, high);
+		}
+	}
+
 	public void DrawRunResults()
 	{
 		if (!hasPoints())
@@ -361,9 +423,10 @@ public class AlgGen extends JPanel implements ActionListener
 			x[p] = 50 + x[p];
 			y[p] = 350 - y[p];
 		}
-		if (CumAvrfitness != null && 0 < CumAvrfitness.length)
+		if (!CumAvrfitness.isEmpty())
 		{
-			DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade m\u00E9dia", new double[][] {CumAvrfitness}, Maxfitness, new Color[] {Color.blue});
+			double[] averageFitness = CumAvrfitness.stream().mapToDouble(Double::doubleValue).toArray();
+			DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade m\u00E9dia", new double[][] {averageFitness}, Maxfitness, new Color[] {Color.blue});
 		}
 		DF.DrawPolyLine(Utg.doubleArraytointArray(x), Utg.doubleArraytointArray(y), 2, Color.cyan);
 		DF.DrawText(new int[] {50, 80}, "Melhor adaptabilidade at\u00E9 o momento: " + String.valueOf(Utg.Round(Minfitness, 2)), "Left", 0, "Bold", 18, Color.blue);

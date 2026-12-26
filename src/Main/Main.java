@@ -6,11 +6,11 @@ import java.awt.Rectangle;
 import javax.swing.JPanel;
 import javax.swing.JFrame;
 
-public class MainAlgGen extends JFrame
+public class Main extends JFrame
 {
 	private static final long serialVersionUID = 1L;
 
-	public MainAlgGen() 
+	public Main() 
     {
         initUI();
     }
@@ -36,7 +36,7 @@ public class MainAlgGen extends JFrame
     
 	public static void main(String[] args) 
 	{
-		EventQueue.invokeLater(() -> {MainAlgGen ex = new MainAlgGen(); ex.setVisible(true);});
+		EventQueue.invokeLater(() -> {Main ex = new Main(); ex.setVisible(true);});
 	}
 
 }

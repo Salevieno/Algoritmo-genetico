@@ -12,7 +12,7 @@ O projeto é uma aplicação Java Swing para resolver uma instância do problema
 - A adaptabilidade corresponde à distância circular total da rota.
 - 50% da população é selecionada como conjunto de pais.
 - Os descendentes são gerados por combinação dos pais e podem sofrer mutação por troca de genes.
-- O painel é redesenhado a cada 40 ms por um `Timer` Swing.
+- O painel é redesenhado por um `Timer` Swing com intervalo de 0 ms.
 - A interface mostra a rodada atual, a melhor adaptabilidade registrada, a média da população, um gráfico de barras, os pontos e a melhor rota.
 - A análise inicia pausada; um botão alterna entre iniciar/retomar e pausar.
 - A tecla `Pause` pausa ou retoma o timer.
@@ -26,7 +26,6 @@ Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O pr
 - O nome do arquivo é sensível a diferenças de caixa em sistemas baseados em Linux.
 - O algoritmo usa 90% de chance de mutação em cada descendente.
 - `mutation()` e `mutation2()` não são usados pelo fluxo principal, que utiliza `mutation3()`.
-- Algumas operações dependem de matrizes e vetores criados dinamicamente com listas auxiliares.
 - `Rank` pode tratar indivíduos empatados de forma ambígua ao procurar fitness duplicados.
 - `Breed` pode depender de parâmetros suficientemente grandes para evitar casos sem gene disponível.
 - Não há validação robusta do conteúdo de `Input.txt`.
@@ -65,7 +64,7 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
 ### Prioridade 3: qualidade do algoritmo
 
 1. Separar as regras evolutivas da apresentação gráfica.
-2. Substituir a implementação duplicada de vetores por coleções Java adequadas.
+2. Substituir a implementação duplicada de vetores por coleções Java adequadas. (Concluído: os vetores não são mais redimensionados por `Utg.AddElem`.)
 3. Criar uma API interna com população, fitness, seleção, cruzamento e mutação.
 4. Tornar o gerador aleatório configurável para permitir testes determinísticos.
 5. Implementar ranking sem ambiguidade para fitness repetidos.

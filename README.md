@@ -83,7 +83,6 @@ Os parâmetros principais estão em `application.properties`. As variáveis de a
 | `algorithm.maxGenerations` | `ALG_GEN_MAX_GENERATIONS` | 4000 |
 | `algorithm.selectionRate` | `ALG_GEN_SELECTION_RATE` | 0.5 |
 | `algorithm.mutationChance` | `ALG_GEN_MUTATION_CHANCE` | 0.9 |
-| `algorithm.updateIntervalMillis` | `ALG_GEN_UPDATE_INTERVAL_MILLIS` | 40 |
 | `input.file` | `ALG_GEN_INPUT_FILE` | Input.txt |
 | `ui.windowWidth` | `ALG_GEN_WINDOW_WIDTH` | 715 |
 | `ui.windowHeight` | `ALG_GEN_WINDOW_HEIGHT` | 1020 |
@@ -113,7 +112,8 @@ src/
 ├── Main/
 │   ├── AlgGen.java       # Ciclo evolutivo e interface da aplicação
 │   ├── MainAlgGen.java   # Janela principal e ponto de entrada
-│   └── Utg.java          # Utilitários para arquivos, matrizes, números e listas
+│   ├── AlgGenUtils.java  # Utilitários específicos do algoritmo genético
+│   └── Utg.java          # Utilitários genéricos para arquivos, matrizes, números e listas
 └── Graphics/
     └── DrawFunctions.java # Desenho de pontos, linhas e gráficos
 ```
