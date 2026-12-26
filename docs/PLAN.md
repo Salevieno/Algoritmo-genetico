@@ -14,15 +14,15 @@ O projeto é uma aplicação Java Swing para resolver uma instância do problema
 - Os descendentes são gerados por combinação dos pais e podem sofrer mutação por troca de genes.
 - O painel é redesenhado a cada 40 ms por um `Timer` Swing.
 - A interface mostra a rodada atual, a melhor adaptabilidade registrada, a média da população, um gráfico de barras, os pontos e a melhor rota.
+- A análise inicia pausada; um botão alterna entre iniciar/retomar e pausar.
 - A tecla `Pause` pausa ou retoma o timer.
 
-Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O projeto é configurado como aplicação Java 25 no Eclipse e gera as classes em `bin/`.
+Os dados são lidos pelo método `Utg.ReadcsvFile` a partir de `Input.txt`. O projeto é configurado como aplicação Java 25 no Eclipse e gera localmente as classes em `bin/`, sem versioná-las.
 
 ## Limitações conhecidas
 
 - Não há testes automatizados.
 - Não existe interface gráfica para alterar o arquivo de entrada; população, taxas e limite de gerações podem ser ajustados pelos controles durante a execução.
-- Não há opção de iniciar, reiniciar ou encerrar a execução além da pausa.
 - O nome do arquivo é sensível a diferenças de caixa em sistemas baseados em Linux.
 - O algoritmo usa 90% de chance de mutação em cada descendente.
 - `mutation()` e `mutation2()` não são usados pelo fluxo principal, que utiliza `mutation3()`.
@@ -51,11 +51,11 @@ Os objetivos estão organizados por prioridade. Cada etapa deve preservar o comp
    - mutação;
    - seleção e ranking.
 4. Introduzir Maven ou Gradle para compilar, testar e empacotar o projeto.
-5. Excluir artefatos gerados do controle de versão e definir claramente o diretório de build.
+5. Excluir artefatos gerados do controle de versão e definir claramente o diretório de build. (Concluído: `bin/` e arquivos `.class` são ignorados pelo Git.)
 
 ### Prioridade 2: experiência da aplicação
 
-1. Adicionar controles visíveis para iniciar, pausar, reiniciar e encerrar.
+1. Adicionar controles visíveis para iniciar, pausar, reiniciar e encerrar. (Concluído.)
 2. Permitir configurar população, taxa de seleção, taxa de mutação e número de gerações pela interface. (Concluído.)
 3. Permitir selecionar o arquivo de pontos pela interface.
 4. Exibir melhor fitness, fitness médio e progresso percentual por geração.

@@ -30,7 +30,7 @@ public class AlgGen extends JPanel implements ActionListener
 	private double[] CumAvrfitness = null;
 	private double Minfitness, Avrfitness, Maxfitness;
 	private int[] bestRoute;
-	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = true;
+	private boolean showGraphs = AppConfig.showGraphs(), programIsRunning = false;
 	DrawFunctions DF;
 	
 	public AlgGen() 
@@ -38,13 +38,20 @@ public class AlgGen extends JPanel implements ActionListener
 		Initialize();
 		int updateIntervalMillis = AppConfig.updateIntervalMillis();
 		timer = new Timer(updateIntervalMillis, this);
-		timer.start();	// Game will start checking for keyboard events and go to the method paintComponent every "timer" miliseconds
 		addKeyListener(new TAdapter());
 		setFocusable(true);
 	}
 	
 	public void Initialize()
 	{
+		populationSize = targetPopulationSize;
+		run = 0;
+		CumAvrfitness = null;
+		Minfitness = 99999;
+		Maxfitness = -99999;
+		Avrfitness = 0;
+		rank = null;
+		selectedOnes = null;
 		String[][] InputData = Utg.ReadcsvFile(AppConfig.inputFile());
 		points = new double[InputData.length][2];
 		for (int p = 0; p <= InputData.length - 1; p += 1)
@@ -56,9 +63,60 @@ public class AlgGen extends JPanel implements ActionListener
 		}
 		Chromosome = Populate(populationSize, points.length);
 		fitness = new double[populationSize];
-		rank = null;
-		Minfitness = 99999;
-		Maxfitness = -99999;
+		EvaluatePopulation();
+	}
+
+	public void start()
+	{
+		boolean wasRunning = programIsRunning;
+		programIsRunning = true;
+		if (!timer.isRunning())
+		{
+			timer.start();
+		}
+		if (!wasRunning)
+		{
+			firePropertyChange("running", false, true);
+		}
+		repaint();
+	}
+
+	public void pause()
+	{
+		boolean wasRunning = programIsRunning;
+		programIsRunning = false;
+		if (timer.isRunning())
+		{
+			timer.stop();
+		}
+		if (wasRunning)
+		{
+			firePropertyChange("running", true, false);
+		}
+		repaint();
+	}
+
+	public void togglePause()
+	{
+		if (programIsRunning)
+		{
+			pause();
+		}
+		else
+		{
+			start();
+		}
+	}
+
+	public void restart()
+	{
+		Initialize();
+		start();
+	}
+
+	public boolean isRunning()
+	{
+		return timer.isRunning();
 	}
 	
 	public void RunAlgorithm(double[][] points)
@@ -254,7 +312,10 @@ public class AlgGen extends JPanel implements ActionListener
 			x[p] = 50 + x[p];
 			y[p] = 350 - y[p];
 		}
-		DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade média", new double[][] {CumAvrfitness}, Maxfitness, new Color[] {Color.blue});
+		if (CumAvrfitness != null && 0 < CumAvrfitness.length)
+		{
+			DF.DrawDynLineGraph(new int[] {500,  400}, "Adaptabilidade mï¿½dia", new double[][] {CumAvrfitness}, Maxfitness, new Color[] {Color.blue});
+		}
 		DF.DrawPolyLine(Utg.doubleArraytointArray(x), Utg.doubleArraytointArray(y), 2, Color.cyan);
 		DF.DrawText(new int[] {50, 80}, "Melhor adaptabilidade até o momento: " + String.valueOf(Utg.Round(Minfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
 		DF.DrawText(new int[] {50, 100}, "Adaptabilidade média da população: " + String.valueOf(Utg.Round(Avrfitness, 2)), "Left", 0, "Bold", 18, Color.blue);
@@ -291,13 +352,7 @@ public class AlgGen extends JPanel implements ActionListener
 	        int key = e.getKeyCode();
             if (key == KeyEvent.VK_PAUSE) 
             {
-                if (timer.isRunning()) 
-                {
-                   timer.stop();
-                } else 
-                {
-                   timer.start();
-                }
+                togglePause();
             }
 	    }
 	}

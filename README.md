@@ -14,6 +14,8 @@ O programa cria uma população de percursos possíveis, calcula a distância to
 - 📝 Dados de entrada editáveis em arquivo CSV
 - 🎚️ Ajuste interativo dos parâmetros do algoritmo na faixa inferior da janela
 - ⏸️ Execução pausável pela tecla **Pause**
+- ▶️ Botão alternável para iniciar/retomar e pausar; a análise começa pausada
+- 🔄 Controles para reiniciar e encerrar a análise
 
 ## 🔍 Como funciona
 
@@ -113,7 +115,7 @@ src/
     └── DrawFunctions.java # Desenho de pontos, linhas e gráficos
 ```
 
-Os arquivos compilados já disponibilizados pelo repositório ficam em `bin/`.
+Os arquivos compilados são gerados localmente em `bin/` e não são versionados.
 
 ## 🤝 Contribuição
 
